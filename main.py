@@ -10,8 +10,12 @@ LINE = "Please stop throwing the ball if you want it so badly."
 
 
 def main():
-    # Gate check: one line within the 160-character limit.
-    assert "\n" not in LINE, "LINE must be a single line"
+    # Gate check: one clean line within the 160-character limit.
+    # Reject surrounding whitespace, tabs, and control characters so the
+    # written entry matches the displayed line exactly.
+    assert "\n" not in LINE and "\r" not in LINE and "\t" not in LINE
+    assert LINE == LINE.strip(), "LINE must not have surrounding whitespace"
+    assert all(ch.isprintable() for ch in LINE), "LINE must be printable"
     assert 1 <= len(LINE) <= 160, "LINE must be 1-160 characters"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
